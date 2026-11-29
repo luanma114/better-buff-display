@@ -39,6 +39,14 @@ minecraft {
             args '--width', '1280', '--height', '720'
             mods { bufflist { source sourceSets.main } }
         }
+        // gradle runGallery：出发布用展示图（GalleryHarness），截到 run/screenshots/gallery_*.png
+        gallery {
+            parent runs.client
+            workingDirectory project.file('run')
+            property 'bufflist.gallery', 'true'
+            args '--width', '1600', '--height', '900'
+            mods { bufflist { source sourceSets.main; source sourceSets.preview } }
+        }
         // 默认：自动截图后退出。gradle runPreview -PbfMode=accept：验收模式（原版 Forge + 本模组，建档挂效果后交给人操作）
         preview {
             parent runs.client
